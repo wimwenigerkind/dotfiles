@@ -20,12 +20,14 @@ alias cdir='cd "${_%/*}"'
 alias ll='nu -c "ls"'
 
 # Project shortcuts
-# Pick a project with fzf and cd into it; an argument prefills the search and
-# jumps straight in when only one project matches. DEV_DIR moves the projects
-# on machines that keep them elsewhere, such as ~/dev on the worker.
+# Go to the projects and pick one with fzf; Esc stays in the projects folder.
+# An argument prefills the search and jumps straight in when only one project
+# matches. DEV_DIR moves the projects on machines that keep them elsewhere,
+# such as ~/dev on the worker.
 goDev() {
-  local dir
-  dir=$(find "${DEV_DIR:-$HOME/Development}" -mindepth 1 -maxdepth 1 -type d | fzf --query "${1:-}" --select-1) && cd "$dir"
+  local root="${DEV_DIR:-$HOME/Development}" dir
+  cd "$root" || return
+  dir=$(find "$root" -mindepth 1 -maxdepth 1 -type d | fzf --query "${1:-}" --select-1) && cd "$dir"
 }
 alias goDownloads='cd ~/Downloads/ && sd'
 alias goOneDownloads='cd ~/OneDrive/Downloads/ && sAll'
